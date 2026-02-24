@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=860" />
+<meta property="og:image" content="https://michaeleskin.com/abctools/img/abc-icon.png" />
+
+<title>Τα "Βασικά" για τη μουσική θεωρία της γκάιντας</title>
+
+<style>
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #93ABA9;
+        margin: 0px;
+        padding: 0px;
+    }
+
+    .container {
+        margin: 0px auto;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-top: 16px;
+        margin-bottom: 0px;
+        color: #000000;
+    }
+
+    h2 {
+        font-size: 16px;
+        margin-top: 8px;
+        margin-bottom: 0px;
+        color: #000000;
+    }
+
+    p {
+        color: #000000;
+    }
+
+    a {
+        color: #000000;
+    }
+    a:link {
+        color: #000000;
+    }
+    a:visited {
+        color: #000000;
+    }
+    a:hover {
+        color: #000000;
+    }
+    a:active {
+        color: #000000;
+    }
+
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill='%238C98F2'><polygon points='0,0 100,0 50,50'/></svg>") no-repeat;
+        background-size: 12px;
+        background-position: calc(100% - 10px) center;
+        background-repeat: no-repeat;
+        background-color: #efefef;
+        color: black;
+        font-size: 17px;
+        padding: 5px;
+        margin-top: 12px;
+        margin-bottom: 16px;
+        width: 350px;
+    }
+
+    iframe {
+        border: 1px solid #ccc;
+        background-color: #93ABA9;
+    }
+
+    #footer1{
+        margin-top: 12px;
+        margin-bottom: 12px;
+        color: #000000;
+    }
+
+    #footer2{
+        margin-top: 12px;
+        margin-bottom: 0px;
+        color: #000000;
+    }
+
+    #previous_tune, #next_tune{
+        padding: 10px 15px;
+        background-color: #dddddd;
+        color: black;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        z-index: 1000; /* Ensures it stays above other content */
+        margin-top: 12px;
+        margin-bottom: 16px;
+        transform:translate(0px, -1px);
+    }
+
+    #previous_tune{
+        margin-right:10px;
+    }
+
+    #next_tune{
+        margin-left:10px;
+    }
+
+    #next_tune:hover {
+        background-color: palegreen;
+    }
+
+    #previous_tune:hover {
+        background-color: palegreen;
+    }
+
+    * {
+      touch-action: manipulation;
+    }
+
+</style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 id="title">Τα "Βασικά" για τη μουσική θεωρία της γκάιντας</h1>
+        <h2 id="subtitle">Επίλεξε, στο πλαίσιο από κάτω, το κεφάλαιο που θέλεις</h2>
+        <button id="previous_tune" title="Previous tune">←</button>
+        <select id="tuneSelector">
+            <option value="">Click to Select a Tune</option>
+        </select>
+        <button id="next_tune" title="Next tune">→</button>
+        <br/>
+        <iframe id="tuneFrame" src=""></iframe>
+        <p id="footer1">Περισσότερες πληροφορίες και ανάλυση στα ατομικά μαθήματα</p>
+        <p id="footer2">@ George Makris</p>
+    </div>
+
+    <script>
+
+    const tunes=[{"Name":"Basics","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJydVk1PG1cU3c-vuHLlKolgwJRGlbtqWGTTSpXIorvq2X7gKeMZa2bcgFAkIEAUiSJFSjZtpEpt1JWxNQXqGHD8D978h_6Snnufx3gaQqMuLM_cdz_OPffcZ5fLNb3uBfU4dhbu0UqkVaIbVNuipKlJ1eo_xLTSiZOwRSurq_RQBzpSSRjRvQXHleP5xEt8Tdv10A-jakNFGzW_o5_kp3GndruDCoIwUYkXBrlLzVf1jS-TSAXxWhi1qiSPPoDdWWxvzlF78-40uqHXvEA35hO9mRTipx6-XgfgyVGkG9ODRLfa4cfWXJwt6m9FXr0YSR8MLUS2VZT8m4lbYotl680wanxsWbrPoVSmbN-kJKHzFHutNkYhZHkBlajkuO1O3KRtWvN8XyCtR1oHT8htROpxbodtC6YWjiu0LaZ2J-JUU3Ct1tz0qeDCGAQytbSKO5F2ybwxYzJX5jzbz3ZN15ybIZk028mOGO2YFp1yWQcN1mS5LOpZC4ME4gujdU_Rg9BvUOULnOXiKhzLST3EcGMdFU84sYxdzF9FnvKtkecSF3xrUoTPmh7kH229n-kxOC0GVZZg_jGsK79oXpa6m4lYH6lm2IKxAmNNRUGnVZvgtIDuw369FHLwrcJcvSC0dddlmoVcMOtA1Xz9fXOrrSPfCzZix_muuuQ8qtIDFXt1plI2nXE4f-_8ZqdQynbMpUlNP3tqhmZcInOKkaTZoelle5Q9xTwGPKpxdiAeF6ZHmFffjBA0tONCinMzwmPXBsMdAa4t8jtnMCOe7272jKP_RMETxCAla4DDuxKe2nSoccmSMGemL5bsAGnMr-YX1zEvgGMfOoF1Fyj-Eu2wE0rgq4_PJUNCUeBHqq55ixrIf8QVuCepTMiDuoJJUnCnQw65buHEZkjz45QAaYgk_NKDQ8rGSZ-vWc2me0N7FhzemekhWLxinVsUAJdOKYcnmCVL-Lm5zJ4zBahA5iU45DGdmd4c5YyeIfEVGC3kOpk0xFmYyD7j5C5m3ZzsGUoOZKJXgmyMpx7eJ6hR8pWA6Gd7KHiT9zj76YbxDeiTqWomnJP5w7yAaEQmPNUeo9zndLNSmrQzYOJhGty5vhGk2wtLN8IukOuA-5Yh372pVTt-x5yKAoYWX7bn5sI_YZVwa--NS4qnNmGXhyX8f1B2xBjhds5aSc07HMpjYRa5rCdavJL2d3lFymV71clSYlVXE92OCT-FD5XXCNf8TqILewv_ikslc8idAdMuVyvlKoVxlB0DzQAloR6sxKF5mx3Bfmpf7aye2xEB_BEynCJ2xGCWpFE29CYKZKAzyXawLsf5y77syakQh7XIjnlIzGDJ5uPLgjkrcVVcMOBmaO-Fz0Rd74TeC9HV4Hr_JG-fN4Vbc51ldkaJCzGPREKpewtrqkAY2OLVBM4ucsqdwDuMxWcZyTbv5UqVegUSXv8PElziBkvmZ3uLcWNMwqf_xYt0-ma2-cLlMxaBn9nuP3fRs6rX8ceG8EOh41lCvq5WFpadb6rLC8v_ANELEzo&format=noten&ssp=10&name=Basics&dx=1"},{"Name":"Η γκάιντα και η γκαιντοφλογέρα","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVE1rG1cU3c-vuAQESbBlKzWhqKvEi25aKCSL7sqM9CxNPR_izaixMAFLdhMMdjalFLoqNEslZqwIV7IV_YP3_lLOvTMjedLWZGH5zblf59573qvVPNXxo1aSOFsPaVcrN1Vt8gaUdhW5XuvnhHb7SRqHtPvsGX2rIqXdNNb0cMupi3kz9dNA0WErDmLdbLt63wv66mVpTfre3Q5uFMWpm_pxVLp4gdva_ybVbpTsxTpskhwDELu_3TvYoN7Bg1V0W-35kWpvpuogrcSvPALVAeHCpFV7ZUhV2Iu_tOb27aLBQPutaiT9b2glsufq9PNJ3BFbLdvqxrr9pWXpMYdSjeyJyUhCNynxwx5WIcPyI7pH95x6r5906ZD2_CAQSh2tVPSS6m3tvihxYANAIcwNOhSo19ecakUuDDdWp4oLcxDKFCo36WtVJ_PWLMncmKk9sUMzNlMzI5PZI3vGbJe07dRqKmqzJms1Uc9eHKUQX6w7vktP46BNja9hK8VVMYulFWO5idJVCyeWtQv8RPtukIO8l6Ti60kRtnV9yF8P_p3pBWZaDWo8AvxL3HKDKrwjdQ9SQZ-73TgE2ADouTrqh17BMyf0GPj6UojhBxd79aM4r9uRbVZyAVaR6wXqp-6gp3TgR_uJ4_zYbDjPm2T-IDMxcwx6ZhYiB3xkPPOr3JAVhqV9Za7NEtg77CVjfvw2MHPH_AUIbmRfwXNsj-H9K--Q7DGAq89KbJB9jYAr-M3gtbRHyDvD__M8BhHIdVf1OjkNSOV3c2EWwlZSTXBcsE7O4CMfLKWinRuuAryswoGiM-SF1sz7W6yhN04wZp6nOF7YUeE_5Zz2NXNZs0UYO0zsuR3aU06a2VHdeQSGv4FWtqo1Nv-sJ3NiZpIWbE_AYET3WeZSOkNFDIFTP6g7X1XzsA_6_rhmW3R4R0NlsQzYXCzTAkDUGK0u0OcxKo7KbKu2cPOG9s26yyn6nmMT16WdM8oK0T66rtUc8_d_LL0YatHtkFWAHqZwmQkHoXlr3BdMv2RDGFwmVLD_IyYv-5eOP_BosBLuCCoUxd2WEs_kHbjMSi1mQlbc0MV7HoKIigpsUcwJSloPQxQprxKQS_xdm2t7JuNeIClSXsB4zEcZ1QY5MtxM3CaARgWbfOGyR_hRsfKx-Mi2cuW8zUtKIfxOQFT4ydrYe47xD0U4eClP2fcD_Ob4OEdNALly_szFcYkZXMp1yvJ3VLYGwfL8wPtmffPFvFKZ3FBaSb1YTD1_heX2f9dsbO043zd3tnY-ARxQL1o&format=noten&ssp=10&name=Η_γκάιντα_και_η_γκαιντοφλογέρα&dx=1"},{"Name":"Οι νότες στη γκαϊντοφλογέρα","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJydWOtuG9cR_r9PcbAGASmgaclx0pSFfzhO6watgRQJggBFZCzJlcR4ecGSjCVYASTTiqpKciC0hpHYRRIk8C9KAi3RNCXSfIOz75An6TdzLtwlacktYC93z5kzM2fmm5tSqZy_VCznazXnyjviZuh7db8gcquivuwLL5f_qiZuNmr1Sknc_PRTccsv-6FXr4TinStOhrcv14v1wBf385WgEmYLXng3FzT8b8xurZE7n8Arlyt1r16slA1JLvDyd_9QD71ybbESlrKCXwMoNjNXXUmL6sqsPV3wF4tlv3C57q_UE-ctReAvQWG9FfoFu1H3S9XK28qciwsNVsNiPnlSvPFo4mTVC-vjljjnbFJsfrkSFt5WrHifjoqUiB7KtuCjl0WtWKrCFWysYlm4wnUy1UZtWdwXi8UgYJWWQt8vfyMyhdC7Z9axtoqlErbnxX1eqjZCYmWVK5XS9i1BQjqwyqLke7VG6GeE_FUOhezLTvQw2pAt2ZE9IdvRerRL2g7FnJNK-eUCYTKVYvQsVsp1gK8SLhU98WElKIj5D7BnwJXY5p18Bc6t-WFyhxiz23n5Rlj0ArVIfqklaHMshPaWi4B_uDrJ6R5smjw0fxXLX1fyXpBcvsZyV-q8-pm3XClhcR6LOS8sN0o5radS6H2sj4KCNz7x4NdiuaLkLrE3E7yw7Je9XODfWV6t-mFQLN-tOc4X2avOZ1n5I5l3EO3Ctp3ogYiaeOkKeSxPYfR_Ygc2j76VZ3KItQN4pC3IJGGxXFcxsugFNZ-0pUxB93DGecKFR3Ig27RKrIkJWB6SP7u034eIzagpexB6GD0ABn6A41_JDqmzh-0XkA4NRLROlALfZ9CFPwgpjA98PASX9egRZDFoTrALKPXkieyxMl2lUEY4DDK6GmghFdjC5hYTqE832ov-AZYPXCu0De2GrA4EnvJ1lK3AXrZwqVMSC_uYAwfgqNG7Cd12p3HKOHKfTHAyYk2m7hHe5UAJYBfgKCxywLdomsVN4zE2TYe91VIGBq8-3d4qyvc9wv-YIS0T1tVa8yR6BBlQnSz1RIGhhasNOF1olhehxLIcWBXJmQPjSiN6_moMKzDHv9iGYLuB88DIruxH29GDtMD1YdstMO8yVvraKj1gpmmUTxPjHpllHQweGQS-AD-FrwP6jOFdu6QjXxN4wHqDMg97Y6AREjtOQDkh_xHWcI8elvtYdNhwfEtOXU3QHNHHCQxniM2lSWgLOmwLAggE9khcRuU1jqBU6H_thzlk5kaYX54X72Z-_56Yy7zn_DU7f-Waczt7Dc-_ZG85f6Pv6-9S4N_--KOPRTWsLIVeSfwOac4rFO54QXCnGnirOdSDOyrw_347-6VLt3Q_WnOhbM_9I36fy_1L7p_w8gui96l7C29P5b57g1e-dz_E738QND-6ebz9LB-7Bfw-w46_9qVzL_vbk-3fnny3lvgRY7-Jnx0R-32EX2bCtPoRfyZXd9TzohM7MVp6PntOJ9Yf49U84s-pq-fIAHuBZ1LGG7QyFFO0mjiR0HjaY0Q_yesNEuLZOZVyYHlxXZi0oaBIzuQbfYctxMkZxT8HLuVpxNIeSNvqzkTR5kimkJikgKLXXUpE2N2kZOCSVPmYEstk8tYBGy8YqtxT1gHjbY5lysWqXTEq61YBLd6SH6Ike-h_EG8oNggrXQI4nfXBb4_jmjl0IB95kDKcWuB0YS4QSwoOyz3gzEoFLZ7UdBEYWemA6xZVPi5CuyaNT1RALgachkblgEx5BHNZk1CyOZat0QsenBYHygCUXV7HFdFJnq7iTE1vRv65tryg3HaUo5Qqqvad6kKtZbZJFLycNnKaXB2HeD-SL7VPqLLZ8iuQvbesLGdqmYUCB5SDjdxkKeMmgi_QVSlbl1td8FuGgjH4k9ZqSMUla6sNmdUFWqkzeRivJy7ZZJs93NKid0F1rJwm1KVJrPLJy3NQbWrutOSf1rXDIn6Lq2gvbUB2pBDtMIWqep0x2MIE-xZbRDEB0DGUaw3hW9bYld_aiMW-m5mZhgkKbl3PVeRx4M3qpq8V55CAPcGAur6hLrC2FnOnD5rX0d5Yp0G7GgDH6mVao8FNw77pMrrn0qr8AMxN8fTI0aSWm7yKq7qPZPi_Bi_GKmhOtJWHBsCb_KlbBt2ewtBn3BwgIymlGcd8Due3CN1N5v6C0aSTmI7u2PVizVgbLM9UpugwxOQZGbLPojc0-DZIL-L5iqKPI8H8sy1HCtOAQLfn4i5HrGXXvbDTfzLqs7oU2Tro-eYD1AWjhykRm2yIPWjcfqtRY-b8y8OXnDs7nA1AODs-bIwav0MkxjgIW5N9-rgAROW2Clx4QnmUuvhYAkhruzc5YJtsBPreVTfkFJssB-T4pxyUqgEmVlBZSbJZdIYoefw9ZtXU7W2ORQO2MDvyvTHStpoktPdsot5l1I0CntE4yjWx7hsm-jeyKHQHm8N0vDLZkCRV5CCtylYHBm6ZxH7KIQV1DlSt7JL3yWQ8ZA3HLjFKh4nEqUeODrxEBugzGEaj4rEKC-VtoQP0SLmpOSXnntdwC_mTikqTFtTVps8YFOZNTvUqtcZRS9d-KQ-JC9dfWyCnaxPP8jFtHHTah5wONwh6FE0MVFMMGWkcULAtmvMJsKrmgI1szQfZowwXDyYAgFv9GXytsy_ZirNKDyuIs_8xW4Rm5S5jbyIOz6YAOi6M7dBitHZUVh-HHiL9lYmY-DBMlzi2Waxtx8HZzOSfGRKDs0bXJl_u1MxzTTOx2xiJpYsht0cssm1UzI5lyTcNZp9n50WjOmUMUxObmtM-mLOj258_4fmNh7EFM3SJNfN-yRULt9bWVmhBz2H8cslduIFVRcdj2YKay67T9yVMZyt2CbT52HBmB67kPLZjP4UQlkLoM0IPG3qUmRiE1CHe4cHgggM7-sCOOaAnMj1xTcxgTK129O8k-8S4M8beHLDT0P9z4NlzHr30AEb09KXnnP9VwH8BZf_zxg&format=noten&ssp=10&name=Οι_νότες_στη_γκαϊντοφλογέρα&dx=1"},{"Name":"Η χρονική αξία της κάθε νότας","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVltrG1cQft9fMRgESVBkr7zEQSUPTgoltIWWhFIoway0R9Y2exFnV41MHONbEgJOoU-FtpCH5NEXFFt1FFvVPzj7l_rN2Yu0dhxir7RnZ86Z-Wa-mVlVKk2x6gatKDLmb9A9KexYONRco7gjyG62fo3oXi-KQ5_uPXhA34hASDsOJd2YN2pafTN2Y0_Q01bohbLh2PJx0-uJZ7k26jU_v8EOgjC2YzcM8i1Nz249_iqWdhC1Q-k3SC89ALu20O1Xqdu_Xpx2RNsNhHMzFv24dL7Y4YlVAM5UUjiFIhZ-N_xSnwuzTr016bbKJ-nKo6WTXVvGFzPxmbNlt61OKJ0vdUu3-ChVKNlVA9JHb1Lk-l1QoZPlBjRHc0at24s69JTarudpSKtSiOAZ1RxpP8nlkK1B5ENt0lMt6vYkmyrA-X61WJW2MAYNmXxhRz0paqTeqQmpczVMdpMtta-GakRqkGwme4x2QgtGpSICh2uyUtHV0w6DGMUXylXXpruh55B5G7q8uEpqrWmFIDcSsqxhw5p2LV6Wru2lQuYlKu1taies67gof7l22dIT5LR8yKxD_FvYsr2y2NJ--7GWPrQ7oQ-hCWHTlkHPb2Y4U0C3IJ82hVb8YINXNwhTv6uazZItiEVgNz2x0lnrCum5wePIMH5uWMbDhvqTkpfI80SN1Uh9VIfItfpPHaEskO3TZJsg3Fcf1JDUONnjekm2GRvPBUZtqH_UgTYxomQH-pE6BnuHyXaV1Ht1BuWmmiTPmdGUQDwPYWsXZo9xbADNeSrGNr2Fl-xSr1_nJ0cMJsUwTHEN2CebxPqMC0WdqKPUwnNSb9Ub9XeN78NpEGwnd2XAwMfCQ2YPJkZYvMf-f6e4ObBTrkpIkp08Uwx_P3mhgQ7y-K8MMHdwzA7SzkMwW3geIPmDIgGbeD6aOq_mZktBGuUoDfUHgO1yj6RWSqGlx4EBOdy6EBhHfg6SuNkGdI2jzHKVhjyN4PA6kvnXbKAzWdW7jrVHJLCaNbDaT30bVxM0yyMLmfwz4NzRyX5dNdR5lpGxRj0GQ3Ay4ZmAmoN7juuoiFtHWcQ4ppzbMzDFNgezuWJsc7PKOcKa04Rxo8ZVhrOlyRjmpabhHcLtBDUIK6_YB7fMKPkdyxzGByST-2J6cNpHebongPImVR_hox1_wiRMcPBIUsNILU3UGeAx7FM2Uy0IRtqSvewRXwe6Xbf4MRfugaQTGCgOnagDZiB9wDLDyngA7y3Xph6_nKPyqNjnMuACe8-A0gJmTvIW0RzoPtD8vuKeHSIqjIZGOsP1_MB8lRgl6Qu3bXuR4NkdSxG3Op4dxXh19Vj0_f2v71NXhqvS9snvxcL4tkFRbLfbGGgiurNgfNcw5y3j-4aF74rtOCu25610PXutibfhSjr2fvmRN92xbi88WrbWl-v9_vpyn7_m6-nN4tuj8oR794mk6y7XFXim-4MHxlizbZXThCLmSnkJYl-n1ZFsT99ymjGqf5IzMi-xRvULlrLRlFcMz-1iNAz1tLwwKU8gvsS3VSP06As9AtKRcLlYCWkt6noTkiFngPToyiv9GoA_1y2Zv0s0To0XBbCjTq83CK6m7Jc5NKlMYpl001wyfmqYePvi50dAvW6-wZE9nxz80dItWlrKLrO-gCPFZ3ZzGJTLTpcYSgNVYeiyWK6vL-Nv3XjSgJ1Fa93cqNPiBu5gYJEsA_WCi0q39OIzJm1g3wZh64bebN3Nr9k1XaVAAaZGNjJD_L-Y3a31y9WZtd5w5g18wAOzmNRDPdHOuSbw2Os6-ClYm-3C_wHAId9Z&format=noten&ssp=10&name=Η_χρονική_αξία_της_κάθε_νότας&dx=1"},{"Name":"Some exercices for Gaidoflute","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJytVd1q3EYUvtdTHAwLbbD3R_VfVXKx69pLaAMNDqU3xYyk2V3V0owYSfEuVsBunIsEtxBoL0JcQmnpVdJ2SZbgJmHfYPQOfpKeM_tjy25DCl1Wo9F3zvnm7PnO0VYqLu8GwksSq3YNNhRnKffBHUDa48Bc75sENrIklRFsbG9DmwuuWCoVXKtZVWNeSoM05LDvyVAqx2dq1w0zfndmTTL33Q5MCJmyNJBi5uKGzNv9JFVMJB2pIgfMNsTEPqjH_UWI-x_Oo33eCQT3l1LeT0vxc4-QdzHhqUlxf25IeRTL9z2zfvHQcKACrxwJ_xpaioyZSi9X4h2x5WO9nlT--x4LqxQKFSiO9BBM6BIkQRSjFKZYgYAFWLCqcZb0YB86QRialLqKc3EXqr5iezMcsQFCEZobsG-gOFNENU8uihbnu5IL5WBShoizJFO8CvpXPQb9Ro-Ko-JQP9MjfQp6WBwUx5TtGOpWpcKFTz1ZqZju6UiRYvNJ1Q0YtGToQ2MdbbPmKpmNxZMobsJV2ULERnYDN1XAwglIuiQlX9ccQrZegO2vBleZ9rCm5aCGjfAd6bGwDC-bc_upQW-znowQbCDoMiWyyJ3mOUloFfHzoTCGLxjqGgg5Obdr1CxxIcwFc0O-0xvEXIWB2E0s6ytnxbrtbMuIA-9z5QUeTwCbBdos8GUnzFKOdv2ouKf_0q9wfQUNa8MB_VS_Lo4Re43ooR4ugj7Rp2h_tkjaPaeWKg5pnf4uQI5vQb_U4-I70hVlLL6fRr4s7pPaKC_SPSe3oTnvd1xReAIoQr8tjpFxhM_FPdMFGDBC9Agb5AVxodsbPXb-ucJYAMXvcOViq2fK6zXgo-rHK1CvrlifOW3rc6dRW7ZuOsu43qL99XWq5M0bn96AWMmuYhGsrc8QX2UR-PiBtVVYW5t-G3YdRZtfF52lsCrM93dYGO7EIRu4OJs7ExG-dBo4mRylARFdXzCV36LKL0AWg9W0oW3nLbN6NrTsfNNu2rm15-gn-hHoX1CLJzneHs_3P6EET-npcY4FwclBR6tlN9tI0Grmvg1eK-c-LsRiIi9SnYcbPNc_6x-hRHpCpkuoSXSLEkXeTZNoczn_upwn6N-I0FBfydLsKNVLHWf_t47D52P9glqNuu9_0PyCQBcU4TW_BljPvFlr0wZo16qBeaQdbXIsO5Cnh0DebLVN9QmgK59ZTNBWbRP9kdzHULryNpKigS4jvaFE3NR1Mld4U0G3l1J9TqG4T69ILNEYS3NgRuXqLA31WxoYHJwHVF6CRvoPBIfEMJmsKEsCnCDAP3s_EN3pyyHhSfX8XI-LlCsAOPvh4PL34fDs8OTs4Z9XTX8D22dkRA&format=noten&ssp=10&name=Some_exercices_for_Gaidoflute&dx=1"},{"Name":"Οι νότες στη γκάιντα","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVutuE0cU_r9PcbSRJUAmxOUicJUfXNoUtUhUoKpSRaK1PYld1rvWeA2JCFJMAjQkECEVUQoVraj4lUsXSANJjN9g9h3yJHxn9uJdJ4QImB2f25w553zfkMuVxETNKTebxrEjdF4KyxMVKk2RVxVklcq_Nul8q-m5dTp_5QqNCEdIy3MlHTlmDGr1Ua_m2YJulV3blcWKJa-X7Ja4HWubrdL-BpbjuJ7l1VwnNinZVvn61560nOa4K-tF0lsbiR0aakzmqTF5OPGuiPGaIypHPTHpZfwTC1tMIOFIJUUlUXii3nAPeuZQ-lB7StbKWU_6rGvGs2FJr78S-_hmjy1XXVk56LF0il0pR8Gc8km7HqVmrd5AK3Sxag6ZZBqDjVazSrdovGbbOqUJKYRzmwYr0roZyyGbgqgOdYFuaVGjJTlUkly9nk92GRPOQadMdWE1W1IMkvpXdUltq_VgLmirZbWuPpDyg5lgkbPt0pCRywmnwjOZy-npGXcdD8PnyomaRedcu0KF09DFw5VRa03ZRXObQmY1HFi3XYvPypplh0LuSzNjW9KHsK5aw_jLqd2RbqKmWafCVxDfcMuWnRWf0OdOelp61aq6dQgLEJYs6bTqpSjPMKFTkPdAoRWXLfS15rjhuRO6m5lYEAvHKtlirDrVENKuOdebhvFz8RQZV4ukXnKBO8Eiqrse3KFgFpsNUm_VJqr_ARrMCFdB1hwvhMW4ZTcFJ8jkwKkbBwpC6OWa6ihfd1Rtor1r6k0wD3ts3sFMuy6i11q2qS3TofwoVDe4p7ZUF7IVBPEHDfUUIxMsIvhG7KfeYGpm4bCpVgnW6wgLT0wW-2CqkFAwg1B3OZkt_FlW_7M8n8mzi8WECscHd9kxuGPivFcIuxL8xu550teGbV-WPmKsYYpn-epbHFqnzlHe8hHEGtXhYfch6ahVvmlwB-Ff8rxzLZHMO9h2kCrcVpCwxkOHQ_qowiq2CMl4IX1gl28MzxUuJRAUPGSfsJzLEMynwLSh4-J3mxNA-bb5KLWBBJ7pfvicP7zbwF1wX9-gjX-zXGtS79UKdwGnd0Joqn_Uk9Gk_n8ByS8HEOtPHDyjE9P9vQeXdpRf2AMcg9In19h1l9Uk5mYmVGi5GdV2Vlume-Vzpx5jOxcs6q5-5LvCbFl3R8_WXa67eh9OXKYyemKSmsTT3RsajBHXJAzFI5FcR9czLjeeoAkhQRmWrGRH6wDZ53Ih22mQ5aS4IWQJfN2S5WqBjg-eOUlDgyeNH4qFYyeMS8UTWL8vjhg_8u_h40wHly5euEgN6U5Iqw4mOGPkrEplzLLtsYZtTZXwTIyFfPDLpeI1k-fbvDBtIrUP5jf4vlaPB8xvsXkFhD83R7B7rh6bZ7XkmXkOX91ms4wdum9W8H0BjZi-Ztws7jyd33m6NJ35UN8381mg1PfRzovXOoi2jZb0mpUu8Pplj4XENu0x8wTbeEmve0r3OQPhCTE5bhh9n6yi81PL5z0W0rq9lp5974Z_zPcvqTVD4BxlGOPnp8aPDvVNZ8In_mGDwwxTyF89IuCRjuHD_O4z2PYYdDzzf6f4jGHGCMyHNLKtcd9mjnkHd1AAQm8xB82F0IuxpfEHRoL0YT5ixRTAGLjrmm27EWtsMP0zs-SN4JFOZT1y29awbmte1gh-Gz1mbdZ2ekT1UWfc9KxyGf91pPjK3VRWiBJBF_Sjn4I1fRYyQMZ-nrnjfo_voncOTwhzYj9_pF7VpLxclzWIZpmrMxzxU7FArcZewA9JIqSG00MJW3x3WVOGhv9oDHOajvcDJo2OTE9PsiBCvt4MmKNnIQ3tNBGMhkwwzL8HwAeTiQi25YgOluKRjiG4FEJ_KZpa_ZOIEguKfCga7wg8u6AXOVHoAs_9HRYih4XIYSnigAjju1CvrUNN9N0dfiENUzhotIZsENsntLMLwHuZZ_ngS9ZZcKcXWLOYrftQn3pbcmUBmeR7_j7T__eBv9N-sfPgv92qT2GFCg8&format=noten&ssp=10&name=Οι_νότες_στη_γκάιντα&dx=1"},{"Name":"\"Τονικά κέντρα\"","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVt9rIlcUfp-_4mIRksUYs4RQ7FObh760UNh96FsZdaLTjDMyM3YTwoIxMallt7APC122ZSkpfTKGaXStRut_cOdf6nfOvWMc84MlkJhzz4_vfuc755rNlqyq7ZaDwNh8InZ9ywytiigdirBmCbNU_jEQu80g9Opi99kz8bXlWr4Zer54smnk-XgjtEPHEkdlz_H8YsX090tO03qZnAbN0uMOput6oRnanpu4lByzvP9F6JtusOf59aLgjw6ArRUaBznROFhfRFesPdu1KhuhdRCm4hcejlUFYH3kW5XFQWjVG96n1iwsF3UOfbucjhQPhqYiG6YfrjLxSGy6bLnm-ZVPLSt2KFRkRXwqI8GhGyKw6w20gsmyXZERGSPfaAY1cST2bMdhSFXfstyXIl_xzReJHbZDmOo43hJHbGo0fUq1AFev5xafUi6EgSGLumUGTd_KC_mXnAs5lcP4ND6WPTmUYyGjuBW_IrRzUTCyWcutkCazWVbPnueGEJ_nV21TfOU5FbH1Oc4ScaWO-aTsobmB5adPKDG3nc1f-rbpKCP1JUj5lrgIndVsyN8_vJvpBThNB209hfknr2w6afM21z0I2frcrHl1GLdgLJm-26yXNE4FaAf226Hgg-9M9NV2PVW3yt1M5YLZcs2SY_1QO2xYvmO7-4FhfF_cMZ4XRYb4ljM5lhPZE_h1KWfMfJQhCDT-BM6QF2B_JGdCvpU3-OnJgYxy1KjL-BzuY-rOOG5Tr47jc1jb3K-4I54WCgV4zsmnhb7COT7Bzyuc0390IK9ROop_oeL4eyo_yj4qDOM2Ii8RFgHhR_ye6ayU_gQxc5zN49dUeEJOStLqBkiKI6QZw2SgoroBJVA3ZggjFdFirJDbFdAPhRwpTD34zXRO5TFH6mtCwrUj8qcsUO5F3IG1L_-NuwyPzEL-xjKe0EeVPCJ1C_levlkpkbvFyPkjRnrDvekL-TuME-QYMPwrQJJ_yrdED5WTF_KDfC-YOiIE9xdr4Oln1DyLu4gAgAGS3yDNQPbXE8IQ-E4oSH9ADB_ELQiqptTwEIS8EEYysX1uB7d9RIBSLSV3ZDqBZblVzCjkgHwT4oli0fG-CtGwptxArIDj-FfF6ZS5GcteTi0FhgwdUesAa75o54QdI770P9QsopWzGvDsUYlFLQI1RWBPrKm_hBY09RNSO4RwldT1PFKdMd0a6D2dXVKBVvS5WmxAwmK6Qcf0NCxTqRdfkpjb3U9afVefTPsd5ZDxTuPidl41LrM8DssLYJ5R3LLgr0DAULeMuFppGYv_NJmZe5qe4_bxJPO9Z3SdCRDSSJwQt9wUvUO4_lCtkykHzrnDPT4BVbRG2uB9oSOe6xblirsEhmQToVGnybOBIiNmG-q4DwwCOwxa8aNvi2y6cDIsE62DAVMwJbboKqvbYkkUyc4S6qZKvG1eBizGsRbMw-QlISnUWvIzGmr0Fp4dajiBojtr_SsxnCHqmF5URVcLKHlEoP-4mwPUmdqAEYv0WrECUHSLC4hxysrkJuod-NguV1tRTYzq6jlohIbo1pqDvh7tK3W_Hr8pI_1mrC5nHpkp1z7mjc6hCWaU-m9RKpFEMjgqsX4vIAbe2h0tfhQeIBuvj9fymt-xOeddGorVVzHhgL1HgD9GYX6FiFUNDubhI-sgt9x9pQ010o8N45La53SEwYu7NNnvePpaWjHdxYJZ0P_AO3nniUxI-1u--WxJ8LoQlk9efffiLwTfFLc2t41vi9ub2_8D1TDF5Q&format=noten&ssp=10&name=\"Τονικά_κέντρα\"&dx=1"},{"Name":"Οι κλίμακες της γκάιντας","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVVtPG0cUft9fcURkiUTG4ARocdUHcw0ClEREVaUqQuPdwd6y3rVm18EOjlRujajIW5-qSn1IHw3IBZeYS_0PZv9Szzm7Nl4IEZLl3TnXb75z2VSqIIu2a_q-MfoEZpQUgbSgUIegJEEUzJ99mKn6gVeGmdVVWJCuVCLwFDwZNTKsHgnswJGwZXqOp3KWUBsFpyrf97R-tfB1A-G6XiAC23N7JgVHmBvfBUq4_rqnyjngVweBDY9Vammo1B73vS25brvSGglkLUj49y0cWUTAsUpJq68IZLniPTTn2GBSp65sM-kJ97omPCtCBbeZ-IpvMq1Z8pT10LQwSa6QgnBPt4BdR8C3yxUsBZNluzAEQ0amUvVLsAXrtuMwpKKS0n0PGUuJzZ4cZXUUlVGdhS0WVaqKQvXBlcvp_lvChDAwZChL4VeVzID-W3dBX-l2uBdu66Zu6w7oVvhLeEhouzBmpFLStagnUynunnXPDbD5PFW0BUx7jgXZb1HXa66EmjWmh8X1pUpqKDCXncV5ZQsnElJd_IRtgZOQrmRj-6v63UibyGnSKfsUxW89UzhJ8TjnrQUsfS1KXhmFWRQWhHKr5UKMMwI0ifKboWDFS4F1tV0vylvkaiZioVi6ouDItVK9IpVjuxu-YfyY-8Z4nQP9F_F7oS_1CZLewrd2uENMn-NDn-K5qTv6mhol3DFSSr6VqoAtU1VmKQvPMlMTMJaZILS0Kegehv4DfT7rNnAFWxikG37UZ1GeFj26KD_F12sMfREeUsJd1HWpyuFOGlh1TFjQGlVtaogOtmq4G-4zqDb6baPoSh-h6XnyBq2MoX_X5yhpYdpjjNeNmwhT7OJVmhRTd_ii4YG-hvBX_Tk8xMin0XEfTVuM6CMdH4TgDLNc6WPM_Ynou0VeOgraDLfDDxh2H8OSmiChCeHD1zZHJHY6mPMKxSfAgM_J_AgzUhl2MTiNQrjfY7KJCPCYAUMf0q2juaY7cAHO6NqEnjLeqQphYwBDfOlLhnMyNFilLmtOwg8YN26PFuJhaUf_SzbIDxKIphHgLjAtaPUPI-Y6M-pe0en6R8QNZukaXJp9wPJvc8R2NOzMQ5eZbjINWGAYRu6vKRU-TwgKkXeIL53bmIjwiH7eKHH-O1EfZ7hnqRd6qwYf-9QofSYvmQBmEfCAfJEdlyUuaJyAu6rH_EUvap8FNN-5M28ZnJ_oh5uNZyglLGtNOM5axRH1Am7ztWhsf8hloVpBw5XF2UWoKK-oRBlHfIr2lMIBjD5c68LxJe3AQMnALDnCD_ATUCXRhqxv4mKhPeoH9MXxTU9JYzmXHR03XtH_91OTxkpuHI8pWE6_Sq-kl4Bi4eaSYCzl8mB5uIzceG_Bch5mI8FPK7k3-WnTasjZufnGAuSfDa0N1Z423gyYrtg1z6lbZE6hyjfH-zwHNsufcY9hX3aiNo_ppjIfwATg4zBu0uG-mCaL26BJc461O6Xuf5wsXbyb7q3gF0rWL1b_cs_t4J14d-tia9P3XO2GSjS5CfKi6ouNB7AR9Yz-hJvyildHKx0NXW9zt8Lf4s29hwNxzJv1iidtm0YHeECj0db_RR_aeEE38bKXzOKdT8NwPHXtaKT6J1wOBxj3hHxoULrRVHE4tKFcvPqjTZcgNzfA5VJuAfDLNtBeqy-WYTGSLCApDQtJaczDwgCN84-gUlL14oDXfP4RvOzJ5tGxYaJjYw7mB_zmQEjPGfBaWYR8LJlDpwbWQDZmYS7hk-x-dIm7_4se_wP76Vrc&format=noten&ssp=10&name=Οι_κλίμακες_της_γκάιντας&dx=1"},{"Name":"Τρίλιες τόνου","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJy1WW1vE9kV_j6_4pLKKqyMIS2LFld8SFiSrrZRUy2tWlUsGo-HxGXsscZjsOVYSsibUhGkSCDKbqvdFqhUyUk067iOQ4L_wfg_7C_pebn3zoxjnEC1AhL7vpx7Xp7znHMvqVTOXiiUrErFuPKJuOXZpm_nRa4u_EVbmDnrLxVxq1rx3aK49dVXYtYu2Z7pu5745IqRoenLfsF3bNGwXMf1snnTe5BzqnZTzVaqufELzFLJ9U2_4JbUkpxjWg9-5XtmqXLf9YpZQR8dUOzi1XItLcq1S3p33r5fKNn5y75d8xP79QrHXgCF5ZRn5_WEbxfL7nnPvBo_1Kl7BSu5U7x3a2Jn2fT8YU-M2Zs81lp0vfx5jxXXcatIicFaGAjaellUCsUyhIKcVSiJCTFhZMrVyqJoiPsFxyGVFjzbLjVFJu-Zj9Q4jNVhqAjTk6JBQ-Wqh6K0csViWn9KLEEdSGVRtM1K1bMzInwd9kV4HHYGa4OVsBV2wp4Ig8Hy4Alq2xdXjVTKLuURk6kUoee-W_IBfK63UDDFtOvkxeRnMKfAlZimGcuF4FZsLzmDginsNDzlFUyHBzEulcTaHB2Cc4sFgL9XPy3pEfg0uWnyFzD80LVMJzl8jc6t-TR6x1x0izA4CYM50ytVizmpJyt0HcajpKCJeRPiWii5fO4CRTMhC4btkplz7HuL9bLtOYXSg4ph_DH7mXEnG74GJ--Hb8MeOPwxeHjwJDwJ-4P19zmQTQdTPPuh7eUAPFXPWpwUv8zc-FRczXyK_vIKJZ8T6L7pVGwU5Xu2by06ZsUHKFZxaMEzLbviVL2KXvXArj8CmzHEZj5_z3Sce2XHrOcAzPdY699n529eqJbBiiJYaZf8CzBUvnnBLdsl_Pjw5gV_EXyGn-duXnDcR7GVqdTcF59_IcqeC2cXwS83UDO7jK5GmsMgGOF3gDeCXuQVwOA-eCVAJPbxRxum98I2-GmFFxzR5GB1sB2eIEoJvzTeg417g1WEMfp3GX2L4y12c3jCORgewMgRnLsOpwaI_0DKhekWrunCUpACa8JdWNMBmV0cOBk8gZUGqRyQTusgrAe_t0W4RyvgMxy9CtL6pMA2arqG29ukSY-UDmJmyOPapMBf2abBBhzbh7FdPCkjjPANSGsNVgabbNQBWN9nZx2AcNKoh04cPA1PMLGTUAOfCNK0JQ8Em2MA1NqsnWMb_erJzWj7esYId9CDB2gvhgN8D6o-RUPT6M8ew_1DVMoAUkYBJH0aIaANhGoFAxAHSxetwpVdDl97sA1KbcUIDgZ_gG-ruB93Y3hBZTQHI3JIwccYo0kUkB5uxbkTDqFCFtkc6RlwXCFA34Y7oPExQWFFu4e2w1gA699pAQ2CI6rTpI0IKT3WD9_yKGi3gaBIK8QGuAQNIWO1un30u1DYUHoBoDaZ5g9gYV_J6MCXQ0oomT0Aoe9J4cfsKEQfzG5pJ3EAwcxNEEn-ZR8MOdVQyFqOS0PPgVqRNDju1agsuZhIk7FJcgkXrSMDgCVbeNImgoAUOeZk5ExVio4AJZwFChGOEdTPMKHHRI9qZnsUAEjYqTxhH5FJh6DNgcSdFI-whgC9hfVtcA0ajBpuAGxX-eMaC8HFbQW9DJdo4lPFsBZQsO0JQPER4oYUPCT1TzhlhjSNxU7GfwV5UPLnIeUluQvWtUgSGZxRB9KfO1kRvsCO4p_hS8DpS8Tva0jgNyL8B35IMv8L8nXcCYnskZbSxkTCd8fmuNp3TJSNCcFkGeN7GEir7NSgJhADgULMn-uzJkjaMus3MZRGDEuQjAgZiTRQmpKzJwMOYaXTBYOTNIAR5G88N8HvGCdmeDwVUmSZmQ6YC8MDxhCmFC5WdVJBcDoSmhQytGAbsyMZTU6UgNKoxcFfZWRKCVGB25b6bWmQ9BX2A53GVIyPIe8JbSIbw-QfspOiWjZ-k528cs2Yy16Dn7_L3rhufJn99Tz8mDX-PJe9C_1vXcxbS3drSZTs8aHUvghoxOxKWtDRPbK5QzhN8Llip4u0IBAzVcfhhtzyCmW63FQs17MrSK60BnFd8U3LgsuJ2g9JcSlmQ71h5ZuntdsZrMPavURlSA-hNQnrGAkGHE3CH7DfM2ALpPED5gOE7n9jheGE_Q4k0eSk4BoFo_sSST1ADhbbdY2jjoLemYrIMJ5bDaxQUg3oTL7hIwhYG7IKdRT0g9NKfgCQFAAU_ciapQr-Lo7piLFVPe7yqKVKFHfZ5ekaHwuvmLOWag1rmmJcOy-rQS2O40Gcl9Sosn8opelyw9R2BotFtmFmzU8tiVpjaro5Jc2LYfgb1KADjn06vp-A055wQyERFSjwR5YkGVKWupglSdB1NPp_GijvwO63YSs9lqRj7UAf1wx5OeZ97eIOgQw2GuSpt3xj6BNlkzOOuJCu6dsHKxQH3NwU4G1qdnRAAu5pO9rHqNgT6EK2ZPuER53qIWI-SXMyIvixnMBgV5Z_KRXaB5k0K8lMOBP5v_2TgO_Pv_4o4OPGjyjmikI2ZWcSjEE-6PIf8NK40n1GsVaNOyqbYdOoRDO4tHbSx2cJw5BNIFdBJDdQFX5s4fzCfEpcPKLZd3ihlHc8vOD2QeQW4mCDGok2dogIgz2dFur2aiiEsKiWJMGuKpMwTm1m1MarDS1CczcDTfcz4tNIcSDaiXhtpJcjQicMoQv63BNLlKY1TEe5TneUuMKQ4Q1g51MmtqhJ7o3slfjVKjmowDIRfj9hhH9TPY6qJFjFVEnCbiomdnQNiq6k8V6mPvE1xeKE_X4OqE408nYzv1QT8_ADdh9gnwAKfch-lFBbms_XxNLdUVzxcwDK1vubkHFs2Yl1IG8SbKsJ54NoNz18aZAPKSdENZDllw2ZI3vxWA8zUoIrG3kLPTgH_-AjfqktzcG_u5KtkKe-C1_Gmep5-EpX6Vfw69u0_vrvcOdnAhy3wztoDNqJj7mckOSP4LNElZBso7EXI7LDnwrF87Pgytmp5mztdPkZXYmVFrK5i6qx7qCHX3ekrexu9bikLmd4n3gx2qm8IYZeTU8wDW7c50eiWJ8x4pat6zLpjXcm-ToWkBWteIPaZin4AHIkvRyMMUs_T0GAXsf93saM4QdAQWEgfZnikXYDyozoPZFe0mLYIZ4EquVnTrUtMl8zabxWyDv7kCO7_Ba3z--Wg8eZ9zBiXzLv_4mmmdpSY2a2Cb_mb8PH2zPN25yd1ByMQtQYQI17nFHXaHqegSYK8NuYnUEYz83og-dQh89vKx0iaKdS_Ff3Omf196_Cl7wjIePc5PBSPSCSdejxNnmWeBPJbzPcA9qN3hvAyG2Jwa6609PyVviOGo6AO1oe3OWnAP0SqTp3LPiKWA0O5hpfxI4oCX6AMvt4tIjYYyZRsPHj8r-QK0e_CUQUwG_d9DTOyNdPToBvvWyd7pNHtL3D-zp8laPD0UHHtADfX1_F5vC-VCzUXKeeL5ilobVDz7K78v0ETIiD9Mvs5wDUaQG8N201p0_THj7tP02qhMfmXQ-OTEqaRUlJQVH7HBP590iWfg3v8jUUs7sVXZajPJRZ3qH31x3JYgi3CDe7AAb5_xvqUgw7dqP_9dCMEVAx34vdYTryoLa84xzzPTJGQ8YoHsL2D_RRHEFdw758e4pxO1AxnNcdS3kZnYaJZPwfiZfgww&format=noten&ssp=10&name=Τρίλιες_τόνου&dx=1"},{"Name":"Τρίλια ημιτονίου ή τρίλια της δίεσης","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVd1OG0cUvvdTHIgstZExuCVRsxUXQMCNUiSkpFKlCFmzu4O9Zf80OwZbYAmHkAiJXOSiF2kqtVKrSJWAyAFCDVh-g9l36JP0nFnvlqUlzc3u7Hf-v_ONXSyavO74VhQVJm_DvOBMchvMNsgGB2ZaP0Qw34xk4MH8o0dQ5T4XTAYCbk8Wyto8IR3pcti0AjcQhs3Emuk2eSe1Rk3z4w7M9wPJpBP4qYvpMmvtaymYH60GwjNAH11s7LOpsFWCsPV5Fm3zVcfn9oTkLZmLzzxcXseGRybB7cwguRcGn1pz6mpRty0cKx8JN4bmIkMm5HUmPhKbL2s1AmF_alm4S6FQhPiZ6oEOnYDI8UJchSbL8WEcxgvlsBk1YBNWHdfVLdUF534HyrZgGymOWBshD80V2NRQ2BSUKmvO80rZKedCPeiWweMsagpeBvW7GoK6VKfxs7irDtSp6oPqxdvxPnU7hKlCsch9mzRZLGr1rAa-RPEFou4wmAtcGypfoS0VV86sLVaAy424yFsosV67hmeFw9wEpL1EOV9TFyFbw0H5i_a_M20gp_mgyhcIrwcWc_PwtK7bkhp9zBqBh2AFQZMJv-mZoz6Thu4i_s-l0IZlhnt1_CCpW9fbzOVCmPvMdHmt0Q65cB1_LSoUvjfQ8NgAJBx5fqcuVB-1oM6Q-j4RrQYIDuNdUEegV5G6oPEsfgrqBJHTeIc-bmI74emGubEtwde5MFGATWE1KvBl-d4dmCrfIc6F48vkEq4yN-JUQQourYbLIplhdcEsHrlNEWXQGm9vIHGkE2bbNea6tdBlbRNvRC0Z_TtjeWasGSIVHlLFfTmGUDgzFoTcp-P6zJhsIPF0XpoZc4ONK57F5CeRFlZQPyIFA9UjhZ5BvI30DCHewQPyhvz00IyUnmuP-AWquIvHc01gF1newVMfzUegjhE4UscY2MVUiFHiM2JXq57WcIJX4V0SXQIdO6SaB2oQ71H2Q8pZLqhfdZ0DTEZXJ7e6dLvxPmbv67RY4hTw-wJ3-ZRq9em1nfaqDtB7D7DGPtrQBQv8hIaBFgg1fwDqT0p9iFe0ix7bmI9IoRZ3sdx79LzADj7QjU6Y2EfXPSqTDZGvhvhLbaN2e0Zy4TXjxeLSg_sPIBQBbt5DDd0rPDS-WcZHtbBkTE9OF741Kvh8smSstJfH_3p9ND7Xam1tzlkdej95aNxfSWALCLfsjoXvlfxae9jwBQ12nLB2gfzQanZJ9qc41flopl46xJkagGaFaMd90OJKCTHxc62DQTb-1Xmo7_YytTbqTbd1rZ0_qOx7LLaTqiUnj311SWyWtAb_56KicF6QwnSqSxwJpYonFFa6m2Ql6o16VVK_qV_Um5J6q17dSlVM-ilfHwCZvjU-S3zO1uY6dCCgSkC1NtupjoBFAharncXR9wJ9L8wsdhb0zBuGLovtnWxtUe3R6W2G_axe0wnLC6fekID37zx-TmInFafK1ar-rymH8Uv6X8lkt0NbxPUcqg80UsTDvwEKuBit&format=noten&ssp=10&name=Τρίλια_ημιτονίου_ή_τρίλια_της_δίεσης&dx=1"},{"Name":"Το στολίδι του παράμεσου","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJyNVN9r21YUftdfcVwQtCVx7C0trYcf4qxNyxZIaQeDUcKVdG1pudIVV1dxjGNolrQjkA36MEbpYA8de8oWQuOFpCv5D67-pZ1zFbvV2pSAkY6_c8-v7ztXruvxXpT4WebMXYdFxZnmAXgD0CEH5vnfZ7CYZ1rGsPjwISzxhCumpYLrc07dumd1pAWHoS-FVK2AqTVP5Hw08Wa59-kDLEmkZjqSyeSIJ5i_9oVWLMm6UsUtsKbAxq420o0ZSDeuTaMD3o0SHsxqvqEr8dMTgvew4XOX4sHUoXmcysvWbLxfVAxU5Fcj4cLQSmTKlP4_E5-IrZb1Q6mCy5aFmxQKLhQ75hBs6CxkUZyiFJasKIErcMWpp3kWwhC6kRC2pZ7iPBlBPVCsP8ERGyAUo7sJQwuluaJU0-bieGZqVY5QD7ZliDnLcsXrYP4wZ2D-NeNip9gy-2ZsTsAcFk-KPer2DBqO6_IkoJ10Xbs9XZloXD6pehGDjhQBNG-hb7JcFbf1-BLFzbiqeiixld3CCypiogRJl6xy1rNFyBdGuP5q8GGmPnJaDWp-hvC69JmowvO27oa26CMWyhjBJoIeU0kee-d9lg3dRPzdpbCOFYa6Roks6_asmpVcCPOEeYKvhoOUKxEla5njfNvCIo9aJd_FNnFr3pgDc4R805_iKRRPkHjSgNTYJshx4aO0loRcMCDWV3ydKw83LVd-2ITP67dvQKN-g8hVUaLL29ZlIuMknFZc-6FgmZ5iPcV8nolcZVNojQ_6yBAtBAuCVSbEairYwMPVXy1n_Ka10q7lKc4cIyc80TWE0nZNpjwhc71d0yEyTPZyuyZk_72Trrt8_8v7kCqJtWOc4jZJQp9DEssxv0JJFl4gc4rmW3OMHB3D1Q9Y-4GI3Ddvi10ofkRsC4POip-uEUw0Yzh6yaQQMK9tUtTgGOwdOEBdJggmMy_N8xnMhB6qeIJBZ5QJrbE5oBtNN-bUvopdql4V18GgMRR7CIzJu2NOKGt5xagXLLoL2O4euvAEXsk99FGmSdbti5s7QoTGPqZAxzzHzt6YfcDWjoqfsQoOejhl6PW7of8iB86O-N8W36LPwCvzAi7Tbr38KFhlvmrdW8HHkvN1qzk37yy35vH5gOz2rYbz3XLr8XChM1rYhOFSZ7SEr7ud0V183emM7mw-dvotIphG3DSvsNrv5uWm-XOC_GZekIHlVNQLNZhfzGnxjIahNm1r56p-VCCU3Y5bSkKjoS7FM4z8h0bIeFpZMtctf5PR3P8A4R5Mbw&format=noten&ssp=10&name=Το_στολίδι_του_παράμεσου&dx=1"},{"Name":"\"Κλειστό\"  παίξιμο","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJy9l_9PFFcQwH_fv2KgIQGDJ1g0eg0_gOiVtCQ22qZJq2Zv98Fd3du97O7JEU4jKjUa-kOTaxrrGdPQ-BNoKSAKKP_B2__Bv6Qz83bf28XUmKY0R5Z532bmfWbe7L6BgaqYq_tOFFknjsG5UNixcKG6AHFNgF11fojgXCuKgwacu3QJKsIXoR0HIRw7YZV4-Hhcjz0Bi07gBWHZtcPrVa8lbmajUav64Qm27wexHdcDP5tS9Wzn-mdxaPvRbBA2ysCih44NjjTbw9BsD-nVrpit-8I9Hot2XFivZ3hiDh1Oh0Lh6oFYNJrBx9ocyRv1FsK6U1wJ_7i0sLJph_FhEh9YWzTr1ILQ_VizcJqWwgAk9-QG8NLjENUbTQwFw6r70A_9VqnZimqwCLN1z2OX5kIh_JtQckN7PuvHvgXsauDwKCxyV7MVkirtXKMxrKXCFPKBXYaGsKNWKEog_5AHIPfldnIvWZJrclu-BrmR3E5WyNsDGLEGBoTvUk4ODHD2zAZ-jMkXhHN1GyYDz4XRMziWJVdhmEecAIMbibA4Qoo57Nw9EdZtT3VSXKLC3CobobFaHdM_XHhf0zwyLS4aPYndNwLH9ordY2y3HXPvZbsWNLBzFDurdui3GtXUT-XQaew3h4IHLtoY17ofKLtzHM2CLuwWvl31xLXaQlOEXt2_HlnWt2V06HIZ-uVvco8oJ3eR-Eo_QHJbbsgX8q18jWE4oDlTwbwPjeCGQOahuCHCKiZNK3Rqo_Bp6ewpGCmdKuztXNDAM3AJUw5mLgGcpc1QIaFtWhzgfrlbtFo0CvI5gKutDgNOfSHf4BRMhnUSQP6FWXEXp-9SZtzHxhIO72KO7KDEerNB6roDchNtrmHfG8r65E7Jkj3KMlz1NvkJ5FayjIaTFbKP6x_IN5D8KF9hx6bc5CbO3MPfGqAi8oRt7KTJiqqVRztZumL_a3L0TbLC50xNJz1rrGcHUd9HX7dpmnzJljd40na2FjElS8ky-vG8XysqKYS0G2T3gOfCIBIjXcoKjq7Kp_LxUAmQvSWfkkNK8StyaR2BHeB-92kBTcdVy4iVGNAe9pOVMsgnyt4oTkvFk3g-u7iHPXR4Cy3Kx_JnHMXnMBp8hCI-MVq_y19QxifKPe7HJ3B09krsG_rKHmabeYL_nn6SeY8uHMg93Pa6fDlMuXHAxNYxjNh5gItZ5I1iN-8DHXuK2n4Fw0wjG1Yb3McQkaYX8mUaeQoircUcwF4ks4XaMLqkOlmmXNtVImp4QEmUxnSfc2uJTGxx-DY5_fbxR-m5Y6I-OBfajgA8siIaKlE0uH7xUcBSJPBQhADwrnv78N_DjXdLvXcP_3x_CNKSYRRUjBFmGHBogCY2Qzx46n02a3uRoNIYhyJ2ap4dxbqP3Yy8VhjprutiYR5rEJVc23Wv2Z53renZC1V8uVxTVeTr8sXxvlYTq0oDqw660oddzfG-oCl8Em-M98U1rGEkz4z3ecF8buY35VFoNdHOzPTUNDTDAF1oYLk6a31R_vwiPirWl-XRE2PWTHkMn1-RPH5mxPpupnyl3Z442W53Oosnzt-c4EcqAz0nc7Jj5lzNya4RRadjzZc7g3J_iKGphO5kMma0ljlLdaubkzHXM_kWJbul1VcyS1NGPH_zghLHOlfQdt40nwqlKjsj2sgzckt5d-Vokwc3bbXbk5rxpMJqZMeIV3Oya8Q81lU6_SnKVE5Rpq1uTmaUSjYoJ1WQtVjJxCkjZlQnFdVMHwdTe8A8qWXopmOK7i3e-9HB1cUO-Tqar6OYGtk1Yh4kr8zh022GlrUMNsccB8cQdAxBxxB0DEEnJajVc-R0i4nmxpiiahuqejzjqlw-ysQ1LxKsHlP_CnBX-cz52M2h7f63YLs5rN0c1G4BabcAtFvE2f0fYOLWuQ63264m6Rp67mF6OF8TUzITwxl6elotXFNEXIPSNShdg9I1KF2D0k1RpjY5YqmcHo60xZBTmSHz1wlkWGnEQE7nZZAJwJEinplGuELDFYqoFl0jpuCEAScUOIQAnZlpDVt9a6VR6OXqa69QeXu6Jlta2YTRW8nEKSNm6EWKvpcrsL1Cge0VCmzPFFh9iI42cdkw0Hcsfo2p--ThD-Zx9RE3hPwrmn_FbL1igFRMhlYM_kouKhUVrO8t3RB8KsiRwnvHHPXVXAlYLRT11VwNWs3VoNVDNahiIlLRr7xCjVBmj7pKfBA2X0oGx_meU4A9Rf6r5ErFCSNOGtEx4tWcrGCnjRzs_GudWxo2jzzScg42tro5WcNOljLYqZ0Lxv55Jea448pnOVuYXR1SYGKQuwOv0BWKLorLdHOky-w6XR_pKlG87KqbJirj28k2XlOwTTDV9ZYuIGt4hdnFKy5ePUvmcvE3v0ua_Q&format=noten&ssp=10&name=\"Κλειστό\"__παίξιμο&dx=1"},{"Name":"\"Ανοικτό\"  παίξιμο","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJy9VF9r3EYQf9enmLtwkAT77HOcEKv4IXHANemBi9NSKLFZSes71SutWEm-O2wXu7ETGtwHw_WhNCWU9jFNe8Uhjf_0vsHqO_iTdHalk05JGvLQFOy9387M7vx-OzOq1Szacn07DI2pq7AgKImoA1YPojYFYtlfhbAQhxH3YGFlBRapTwWJuICrU0ZduycjN2IUtmzOuDAdIjYsFtOdkTeMrXcHEN_nEYlc7o9CLEbsjY8iQfxwnQvPBA0ZErs8HXQnIOheyU87dN31qTMZ0W5UOp9HMNpCwplLUCd3RNQL-PvmnB5PynrCtcsn4V-Plk4GRESvv8Q7zpbT2m0unPdNCzfUUahBsi8HoI9OQuh6AZZCP5brQxWqRj2IwzZswbrLmKbUEpT6O1B3BOmM7GjroclDdwO2tCmIhboqJ-d5EzkqhSgOmjJ4lISxoHWQv8ohyDP5ItlP9uQz-UK-AjlIdpNDxXYI00atRn1H9WStprtnnfsRNh8XLZfAbc4caNxE36i5Sm7tsTkWN6Si7FEX67Jr8y3hEpYaVV3CUqylkyhf28X2F703b-rgm5YPNWbQvMltwsrmWZ23G2nrPdLmHhobaLSI8GPPynimhG6gvRgK7VgmWFfX52nelq5m6S40U59YjK61ewEVzPU3QsP4wmxcM-6ZUJVH8lwO5St5gi9-WAVIduVA_i7_RtOZHKoYz3UcrKfHNym-uqCbVFjYNrGw2w24Vp-7DtP16yV1C9zDKVjBpoPmCsCckqM-JUqooUtcxSSlvOW0IJ9DKe8EyN-SR7odsA9eynPA4GMMHkDyEH9O5TB5gP8P0TzQDZT2i8M7fnpDHQx5hFlO5bOJ1Jc8whZ7icd0SnQpOsPkO31aniWHiiEkD3Sw_Al5P53Ifi8h-Fl-v4o_T-QPqyBPkD1S-zb5BlDbSbKXHCCX5_ieaTOj-0_s430lGLXJ8-RQT59WNUwOCsbyR3mEXGs1Qz5VfY9GZPPXW2OR2wGSPMZ1gDqQsokE06sbqDSDMzhXfXy0U2RxrLJrDcqfaerrXV9jlIUY11QbYlwVHT14uoI4QxRrKQDgor_7-t_jwcXek4vHf7zpgqzXiwsWBbEpYEPTUD80z7iBCg0Edkz6KV4nLKRqqiNBI7vNSBjltpa6I2SxCHPTBu11cHzU14I4zhphbC1gpGfhd3EtHYDPzOX5ShzgQHg4MEimgqZgvsID6iu4OV-J2jh-CjfnK4x3xiI_NxsQB5inuXRnCQLBkYKHkzZn3DU_XsZl0fjEbEzNGk1zFtdPFZ6_OW182TTvd7v2TLe7vb01dWvH1ssYdgpIC3g7hbPb942OuX1Znl7JHmlUwe1ij3Ub22Hlxna_qN3p16nhfyjiJaziXfPOfyi7nwrpK8n9McH9Mbn9stj-h5aKBHTFU5VOrtJJlRWYFnDVLvAYTBU7mWJ1c64ww1phhvUrZDhrg2w30q6ofUjtzaVMNc1V00IpLUpLx0TTQjQtRNNMdHMpl4lLLj_DWnKGM8nZbiQZt_8APsTITA&format=noten&ssp=10&name=\"Ανοικτό\"__παίξιμο&dx=1"},{"Name":"Staccato notes","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJzFWGtvG8cV_c5fMVKgIg7oldQ4acJABWTLNoxUgAsnQYHCFpbkSGS93CVml7YIK4AkihVSKAZcJECbtHCLFO0XmQJt0xKlMPwHy7_Uc-_M7EMv-EOAAJY0e2dn5sy55z7WMzNluVb3K2FYmH1P3FDSjWRVlNsiqknhlit_CsWNVhgFDXHj3j1xW_pSuVGgxHuzBYenr0b1yJPiSSXwAlWquuph2WvJL-1s2Cpf_oLr-0HkRvXAt6-UPbfy8JNIuX64GqhGSfDQA7B355rrRdFcv5KsrsrVui-rVyO5HuXWJ294cg2AzZSS1WQiko1m8LZnzmUP9dqqXsmvFBcuza1suio6zcQla_PHVmqBqr7tseJDWipmxGQn7gteelWE9UYTrmCy6r6YFtMFp9kKa-KJWK17HkNaU1L6XwqnqtzH1g5bG6YGpufFEzY1W4q2SsA1GsVklHuFMDBk0ZBu2FLSEfF_4rGIf4wHk53JVrwfD-KhiPuTzckeoR2LucLMjPSrpMmZGVbPauBHEF-g1uquuB54VTH_EeasuHLTPFMJ4NxQqvwMbcxuZ_OiqrueNpJfwty7ZT6E5mp1yF-1z-70GJzmF83_GuZHQcX18uZrfO56xNbP3FrQgHEexrKr_FajbHBqQB_CngYFT9x14de6H-hz19ibub1glr5b9uRKrd2Uyqv7D8NC4Q8lnPxZSdyL3EoFQSCwqQSnSj6SqgxRtFSlNi_edz7-QMw5HxAPqu5HOjBWXS-UxHGkZFSpeW4YJbY15VZk6LVUmJgeyvZjXIZ851arK67nrTQ9t12GSlc0nM9LdxemWk3AawC-9KMpmJoLU0FT-jR8tDAV1UAGjcOFKdIfDb2FqTBqe3Ih9FcadbI0MpaILcpaVK0d1RpTwLN8Z-mOaKoAUBviNyQJznMs_UL8A3R2KOJX8TF095d4RLKb_Dk-icewvYAo-4KmoMvJ3mSX_nTSFfvxkFf0ixDxZBMrt_DzNQlaxCMsha0fH8Q_wdrVVvoVWi-Q6rEtFjoFDoV0xi4cYsWYTjvAhgM6i0KEdiEY8YjGw_gYB_cEwucYC0fA3sMODGZbBxJO2cImfZosislTvgXg4CIjzFFmYMB445iv8Co5bBooO4QDWx_C1pu2jBTslRgAbzPAMYdisktnY0NMEK7XGOzDdEwBTmxhq33NHJBh568IZ0c_b4J83J3P7DP6SVdg-258RFxMvhbMdFfAPbucMfiG7I4j5oW8hgvQNXAyqP0bbdRhF7wErhOQ-SZPJl-CTxvQNF-5L3hTjL_KJKUMYxbHUfyCBGNdfK7jrWcdndFIfYUvSvOi1Sx8Wrpd-F1pfvZaYbl0Db9_T-OFj-YKf1wu3XfkhlPdcCobzvUNZ3HDub3h3Npwbm7cp4CUzayaSULD01LJ03tat59gPf3LhkEySX4bsMLeStqJdg0_g8l2kXS3ycefhpU4mxQzxGMn0Q-b6dUuv7WfFW8f3vxOF4kuHLOHwBvQJsD8mkRPC8gZowQW-31ktaIlbuI6LTR0yz5cfjzZQ1H65rJrM3A89wlaNhDx9gHAdEj_WrR6S5ZsAfiHNsiIOi53r7J5gad7LCpc4AQgt8_jFAQ803dP9Ec-0xcG6jGx81cGfUKkcSSmKWNMiWGP4kK8S8JlvI1WJK9Q-iAXmZiw4QDeTBwXkwMHmH9hrsIEdeDjTX5rP1WN5WCLTxlwwtCJw7xiiaNscahzDNbQ_YeEnxbpI-FTnXNGhFGrKc3X5Ik3cY-oISn_7_zdNM2U14fMwMiwscPSGLGvfkwTzjQOOCHQ7HCsT7Je8gInU8595gUOiSFC4sDoA-nXESRYJBFaafOWuUufQOxpTNpxvAOlv2ESDdbMSe01cU2uIVnFB4YHG7CaByLXyGRb8Ap99zQTAAtNJZJKgGUVP8qE-RAu2rHWyyvYg_gf8d-Lwoz_HX9bNOn5nzA9fyf3VNTjH2iBHn4fP8vSTHPP4-8dU6cJNaS_aTnj7LENHf83fvZOkUUrfoVSEQ-uJCqEc5G-TRLoM089o8YLii0uwumdVh9RTObCYpBXxmRvOsMBoLyGpE_YU71M9QCyK3o3nVgR3VqPIIsxFMXdm2aA9PPcDpkm81AgouwEiLJDpkjXFsEB8C8dkvjZjXuOzliWSl1eX-iMd5Sm8TdpJjIhmsWe94mdIaJNcQUdP5FEOaKPiLFsxdTZdYvIBZEHmaqeluouNwmUKi2Al4D5ksVN7VXiDl1AqGgg673RXwzZdogmO3iTWhXdfujDgPRbuP8p16TEvWcL93nJqMdsdo37M3HP7s-pxypZLz04r3ej5EOZR_uFA0YUkycdMp1s0CT0Z60O0grvd1ZVy3eMIBIusakxaX3FJzmFmUeHwozipBcf2Uwx5m1JB3qrRr1axddetp25JNOY2s9h9IpKHlrrXAsw5haAw3Kf36DSykFI-yaOohSdlkpLoCkf-Z7t0pateIHos_3oTrYPT8tmLiBKmS7u1BfG_NzHBdO0PajkGrf7-WZNt1xcQCkEdMUgVRHSQ432bHSavicLQM7Ozv42vLm-UbWDBxU7SgbX7WDRDm6bwfppYOeyrn3VYQ_rHnpsozgly6gt-1FB19rOtOodSkq60G6RTmgz3UOf55aLfIH0l2XA8UC4B8Y9otyrnL7RN2lSvkgBFxO7aIldTIhdtMQu_mLscbqEbiZPuT3j19L46dmou5zSwjnypqye41aBWwVuFXGr6AeCVlC0wreIunX6_t-lwf0zqnvJOmEpccKSdcKSVfeSVfeSVTcGt8zgjKOea5jpR-GQO8Cxrl1d_iw4sHLpUoaAYndNm82-5P8s0Fru6LR3otsp06psmpI41M0TMWuSKvy-eP0GNSv6YbkVyrASKJn5PPw_KGKq-Q&format=noten&ssp=10&name=Staccato_notes&dx=1"},{"Name":"\"Πάνω\" παίξιμο(με το π)","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJy1ll9PG0cQwN_vUwyuLCURMZgmUXDFA5DmErVIqUirSlWCzncLvnL_tHcGWziRKaQtEapUyXlIk8ipUvGUpHUblAKhfIO975BP0tm9u_UuUREPRULnnZndmdnfzC5bLtfJkhvYcWyMXYBZSqyEOFBvQ9IgYNXtb2OYbcZJ6MPs_DyYJCDUSkIKF8aMijBfTNzEI7Bmh15Ia45Fl-tek9wrrHGzfvIEKwjCxErcMCim1D3LXv4koVYQL4bUr4EYepjYufGoNQpR67xc7ZBFNyDOxYS0Em29nOGRJUw4N1HiSENC_Cg8bcxxNajXpq6tr4T_XKqtjCyaHCdxwlo9rN0IqXPasHCFL4UypJtsAGLpRYhdP8JSCFhuACUoGZWoGTdgDRZdzxMpLVFCgntQcai1WuhR10aVj-YqrAlV1KTclUzO90flSJvCcxApg0-suElJBdhv7AjYO7abbqbr7CXbZXvABmk33ebZHsG4US6TwOE9WS6L7lkMgwSbL6RLrgUzoedA9SraiubSzMJih1jcmFDdwh2Lsgv1NHUtL1PyusTa3LoIwm0NF9uftj_0tIpM9UXVCVSvhLbl6epLIm4rEdrbViP0UVlFZd2iQdOv53lmCV1B_fBQCMMtC-vqBmEWd0lUU_OFahJYdY8sNNoRoZ4bLMeG8XUNE7pdgxJ7jpQP060SpF02YL-zf9ge8j86x4uQMU-75_nUZgR-uEIQPCUrhNaxc5rUblTh48rkZRivXNY2OBv6eBDmse9gbh5gku-I3yZ8rzg2RKHT7iiw19Izlv_H9Ad2lD4QwSHdSr8DTHE_XU8fpN-z1yXIewMz_RPbYhNz3UcHuIFt0cx5vtmWgD1lj9HnLzh7LzOxA_Yq21i3YrBHuN1DYWRvsctwzSZq_hYBULEvzG_TDWEd9iAaXmJ7bvFc9ng0TFjQEx37l8y_mHzAuzjdwCXbxyBXQKDoc984excw-ADYKwVCtqMNlA7ZG1w1wHTepds1YM-yPVfRZT6cwM322FsMOMC5iOUZUu5zO_8d5UYu9cT4V_YIx_jFFHHxAc9EnK28QjbBWlEAeN_rHv97OHi__vT9wz8-NEHezkMHpbRbAmxZEvNtbIbAnrCfgc-LKLZDdtUuWl5M-KlNKEnshmfFidQtUcsmsdeksVQtk_YqHg9-G1iOs2B53kLkWe063nsLWYN_Wbs1NdKMsOF9PBCYyQiqoqmRMCIBH65MjSQNPF58PDc14oWrysyvalXsSYwzd_PaTYhoiCn4eJImjc9qN27hxzQ-r1XHLhlztUv4_YKPp66OG9_M1e60pidaLeh01sbwepvOvro4A6pkQwcU8a6tWR3oGKu1zjk8ggIbVgx_OsX4BXssx6LGUuopY6xxx1CcmlqI63oCnxbGCWh17mDwYaw-eyJ97ihZ4CnopN37XDzTvsHdYt-0ZhTAMwXRfA8zBVNFuquLKlLuscCYj3OMudRTxojRUPxMgxbT1IJc16SCKWYOGdPcpailTELwzaUdxVLw5eKZAhZ7N1q2AtgugKqiA6o0U4CwCy6Sr3CoUJUyb8mhJPhLiUMxFIemFu26JiFZAHsip6o4FCylLGhKqeCZKc6e6Ed4Y1w7HVbQuUqQvSxz0Y49BWFPAjT0EpzED44BlPx6wwIMPQuSPYVjT6fYO2uG_NzxK7flKACdgli-G0c_6o52Dzgf8OT_9gqG-Viwzcd5u-aSpOvoB9_R8DpaezrawXc4YeCIc5cCsXQvEOfSjmIpEHPxjG9WTMFomQpgs9icKhaNZeoH3yxoKxdrX7vT-spt11eu3OHlYCieZBlN7box9QY2NcTmhLxa-8rNPTwqL5QWfjFsYfb8vhC19ym-DN-kP_HX4hG-3PBxxg5Hs5eYYIfvueLhKJ6owwfqyc_Tyv_zxvoXfoAJBg&format=noten&ssp=10&name=\"Πάνω\"_παίξιμο(με_το_π)&dx=1"},{"Name":"Το ρυθμικό στολίδι του \"π\"","URL":"https://michaeleskin.com/abctools/abctools.html?def=eJydVV1PG0cUfd9fcbFkqY3A4JZEwZUfgCQ0apGoSD9eGjS7O3i37Jdmd8EWiQQFWiUib5X60rf2MQp1g0tpQPyD2f_AL-m5s7ZhkxZFldDM-NyvM3fOXep1W3b8yElTa_oWLSopMumS3aPMkyRs57uUFvM0i0NaXF2lJRlJJbJY0a1pq2HMU5mfBZK2nTiIVcsVasMOcvl0ZE1z-2YHEUVxJjI_jkYudiCcjU8yJaJ0PVZhi8wxALEPZpLuJCXdD8fRrlz3I-lOZbKbVeLHHoHsgPDQpKQ7NmQyTOL3rTlzvWjQU75TjaT_DK1EJkJlb3fihthqWceLlfu-ZekOh1Kdin3dJxM6RakfJngK0yw_ohrVrEaSpx5t07ofBIZSR0kZPaWGq8TWCAfWAxTC3KRtAyW54lRjcmE4OT5VXJiDoUyhFGmuZIP0b_qC9JkeFPvFrn6pB_qUdL_YKQ6Z7QXNWPW6jFzWZL1u1LMeRxnEF6uOL2ghDlxq3oVtJK6K2VicGI-bSlW1cGLz7AaeV74ISpDfJa342qYI2zwf8le9dzNtoafVoOZHgDdjRwRVeNbU7WYGfSS8OATYBGgLFeWhPeRZEroD_GoojGFF4F39KC7rdsxrVnIBlpGwA7nm9RKpAj_aSC3rmxYqP2qV_S52iwP9F7p-qv_mRu9xq_UbfaSP0X7-URxQrdipWXUlN6WyIZpcOV6TPm7M3aaZxu3K3RbjEDOwCsnR8irRHF-GPyR8TZwt_TMVO6iFwj_ibXd1H2X39QlOp6Y2aOhXhOVInwPe0yclpxPSr4G-hMM5a7dhsuEG-hwiMdgRUkIznHSScELi4rD4fqQh_MZdix84vREZwv6AbVzzHN77HGtacA6GSMUUTuF_AdoXTLx4wdHMsM8NeoYCN_dw5MmiPgJ6CvJk6V-RBJ4HuOYxY6hzxiw5-ZAADAOEmAaNnoJ7gFTPuH8D7hozmiT25Y7BpULPJILlz7GFk_HlrnHmyx_D8YwPA9MHXGoPBnPr4gX4ottm-oYP6Ug8qSKiy5923v573r_c_eXy-e_vmmgoeB4tBVGU39p1EaSSxzZTMnO8QKTZGOso4cg0yFU6hjZkbwvzwZ8D4bprIgjWkkD0bHz41kqFf9laaU_kCRQfYiLAdAJQ0p6IExnxcbM9kXmYLz4vtyeCeOua51etJuUJ6iw_vPeQEhWDQohRmrM-a326gmXJ-rzVnJ61lluzWL_gc_vujLU9jW_aY8ds7XJbMOu8WZfM-sCs9-nJE6v2-F6cYzQxD7Vud1veL8PN3h7uC-U2X25L5fag3JDk28p0YbR4EDAibyDzvSvJFIdQFut0KAq27JjRe40nvxqAkTvL_pVJAIH0CRPDaaHEobI5zwAoCnE-AMrrZV5IicCLqiht_JtUvhZ-hsa6-E_0v_XzD6BJ1Js&format=noten&ssp=10&name=Το_ρυθμικό_στολίδι_του_\"π\"&dx=1"}];
+
+    // Set this to false to disable state persistence
+    var gAllowStatePersistence = true;
+
+    // Set this to false to hide previous and next tune buttons
+    var gAllowPreviousNextButtons = true;
+
+    // Populate the selector with options from JSON
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const tuneSelector = document.getElementById('tuneSelector');
+
+        const tuneFrame = document.getElementById('tuneFrame');
+
+        if (tunes.length > 1){
+
+           tunes.forEach(tune => {
+               const option = document.createElement('option');
+               option.value = tune.URL;
+               option.textContent = tune.Name;
+               tuneSelector.appendChild(option);
+           });
+
+           // Update iframe src when an option is selected
+           tuneSelector.addEventListener('change', () => {
+
+               var theURL = tuneSelector.value;
+
+               if (theURL == "")return;
+
+               tuneFrame.src = theURL;
+
+               // Save last tune
+               if (gAllowStatePersistence){
+
+                   if (window.localStorage){
+
+                       localStorage.lastTuneName_ZBQMZVN = tuneSelector.options[tuneSelector.selectedIndex].text;
+                   }
+
+               }
+
+           });
+
+          if (gAllowPreviousNextButtons){
+
+               document.getElementById('next_tune').addEventListener('click', nextTune);
+
+               document.getElementById('previous_tune').addEventListener('click', previousTune);
+
+               function nextTune(){ 
+                   var tuneIndex = tuneSelector.selectedIndex;
+                   tuneIndex++;
+                   if (tuneIndex > tunes.length){
+                    tuneIndex = tunes.length;
+                   }
+                   tuneSelector.selectedIndex = tuneIndex;
+                   tuneSelector.dispatchEvent(new Event('change'));
+               }
+
+               function previousTune(){
+                   var tuneIndex = tuneSelector.selectedIndex;
+                   tuneIndex--;
+                   if (tuneIndex < 0){
+                       tuneIndex = 0;
+                   }
+                   tuneSelector.selectedIndex = tuneIndex;
+                   tuneSelector.dispatchEvent(new Event('change'));
+               }
+          }
+          else{
+               document.getElementById('next_tune').style.display="none";
+               document.getElementById('previous_tune').style.display="none";
+          }
+
+        }
+        else{
+
+           tuneSelector.style.display="none";
+
+           document.getElementById('next_tune').style.display="none";
+           document.getElementById('previous_tune').style.display="none";
+
+           setTimeout(function(){
+
+             var theURL = tunes[0].URL;
+
+             if (theURL == "")return;
+
+             tuneFrame.src = theURL;
+
+           },250);
+        }
+
+       function getElementsTotalHeight() {
+
+           var ids;
+
+           if (tunes.length > 1){
+               if (gAllowPreviousNextButtons){
+                   ids = ['title', 'subtitle', 'previous_tune', 'footer1', 'footer2'];
+               }
+               else{
+                   ids = ['title', 'subtitle', 'tuneSelector', 'footer1', 'footer2'];
+               }
+           }
+           else{
+               ids = ['title', 'subtitle', 'displayOptions', 'footer1', 'footer2'];
+           }
+
+           let totalHeight = 0;
+
+           ids.forEach(id => {
+
+               const element = document.getElementById(id);
+
+               if (element && (element.textContent.trim() !== "")) {
+                   const elementHeight = element.offsetHeight;
+                   const computedStyle = window.getComputedStyle(element);
+
+                   // Include margins
+                   const marginTop = parseFloat(computedStyle.marginTop);
+                   const marginBottom = parseFloat(computedStyle.marginBottom);
+                   totalHeight += elementHeight + marginTop + marginBottom + 1;
+               }
+           });
+
+           if ((tunes.length == 1) && (!document.getElementById('displayOptions'))){
+               totalHeight += 24;
+           }
+           return totalHeight+10;
+       }
+
+       function resizeIframe() {
+           const iframe = document.getElementById('tuneFrame');
+           iframe.style.width = (window.innerWidth-3) + 'px';
+           var otherElementsHeight = getElementsTotalHeight();
+           iframe.style.height = (window.innerHeight-otherElementsHeight) + 'px';
+       }
+
+       function setSelectedTuneByName(optionText) {
+           var gotMatch = false;
+           for (let i = 0; i < tuneSelector.options.length; i++) {
+               if (tuneSelector.options[i].text === optionText) {
+                   tuneSelector.selectedIndex = i;
+                   gotMatch = true;
+                   break;
+               }
+           }
+           if (gotMatch){
+               tuneSelector.dispatchEvent(new Event('change'));
+           }
+       }
+
+       // Resize the iframe on window resize
+       window.addEventListener('resize', resizeIframe);
+
+       // Initial call to ensure it fits when the page loads
+       resizeIframe();
+
+       // Restore state
+       if (gAllowStatePersistence){
+
+          if (window.localStorage){
+
+              setTimeout(function(){
+
+                if (tunes.length > 1){
+
+                   var theLastTuneName = localStorage.lastTuneName_ZBQMZVN;
+                   if (theLastTuneName && (theLastTuneName != "")){
+                       setSelectedTuneByName(theLastTuneName);
+                   }
+
+                }
+
+             },250);
+          }
+       }
+    });
+
+</script>
+
+</body>
+
+</html>
